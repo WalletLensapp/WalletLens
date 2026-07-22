@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PrimaryButton from "../components/PrimaryButton";
 
 export default function FundingWallets() {
   const [wallets] = useState([
@@ -24,24 +25,15 @@ export default function FundingWallets() {
           <h1 style={{ color: "#fff", margin: 0 }}>
             Funding Wallets
           </h1>
+
           <p style={{ color: "#94A3B8" }}>
             Manage all funding wallets
           </p>
         </div>
 
-        <button
-          style={{
-            background: "#14F195",
-            color: "#000",
-            border: "none",
-            padding: "12px 20px",
-            borderRadius: "10px",
-            fontWeight: "bold",
-            cursor: "pointer"
-          }}
-        >
+        <PrimaryButton>
           + Add Wallet
-        </button>
+        </PrimaryButton>
       </div>
 
       <div
@@ -58,16 +50,11 @@ export default function FundingWallets() {
             borderCollapse: "collapse"
           }}
         >
-          <thead
-            style={{
-              background: "#0F172A"
-            }}
-          >
+          <thead style={{ background: "#0F172A" }}>
             <tr>
               <th style={{ padding: "16px", color: "#fff", textAlign: "left" }}>Wallet</th>
               <th style={{ padding: "16px", color: "#fff", textAlign: "left" }}>Label</th>
               <th style={{ padding: "16px", color: "#fff", textAlign: "left" }}>Status</th>
-              <th style={{ padding: "16px", color: "#fff", textAlign: "left" }}>Action</th>
             </tr>
           </thead>
 
@@ -82,32 +69,8 @@ export default function FundingWallets() {
                   {item.label}
                 </td>
 
-                <td style={{ padding: "16px" }}>
-                  <span
-                    style={{
-                      background: "#14532D",
-                      color: "#22C55E",
-                      padding: "6px 12px",
-                      borderRadius: "20px"
-                    }}
-                  >
-                    {item.status}
-                  </span>
-                </td>
-
-                <td style={{ padding: "16px" }}>
-                  <button
-                    style={{
-                      background: "#DC2626",
-                      color: "#fff",
-                      border: "none",
-                      padding: "8px 14px",
-                      borderRadius: "8px",
-                      cursor: "pointer"
-                    }}
-                  >
-                    Delete
-                  </button>
+                <td style={{ padding: "16px", color: "#22C55E" }}>
+                  {item.status}
                 </td>
               </tr>
             ))}

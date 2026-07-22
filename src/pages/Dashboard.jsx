@@ -1,60 +1,80 @@
 import { useEffect, useState } from "react";
-import { getDashboard } from "../services/api";
+import api from "../services/api";
 
 export default function Dashboard() {
-  const [data, setData] = useState(null);
+
+  const [health, setHealth] = useState("Checking...");
+  const [cards] = useState([
+    ["Funding Wallets","Waiting for live data..."],
+    ["Fresh Wallets","Waiting for live data..."],
+    ["Token Launches","Waiting for live data..."],
+    ["AI Alerts","Waiting for live data..."],
+  ]);
 
   useEffect(() => {
-    getDashboard()
-      .then(setData)
-      .catch(console.error);
+    api.get("/health")
+      .then(res => {
+        setHealth("Backend Connected ?");
+        console.log(res.data);
+      })
+      .catch(() => {
+        setHealth("Backend Offline ?");
+      });
   }, []);
-
-  const card = {
-    background: "#111827",
-    border: "1px solid #1F2937",
-    borderRadius: "16px",
-    padding: "24px",
-    color: "#fff",
-  };
-
-  if (!data) {
-    return <h2 style={{ color: "#fff" }}>Loading...</h2>;
-  }
 
   return (
     <div>
-      <h1 style={{ color: "#fff", marginBottom: "25px" }}>
-        WalletLens Dashboard
+
+      <h1 style={{
+        color:"#fff",
+        fontSize:"34px",
+        fontWeight:"700"
+      }}>
+        WalletLens AI
       </h1>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))",
-          gap: "20px",
-        }}
-      >
-        <div style={card}>
-          <h3>Funding Wallets</h3>
-          <h1>{data.fundingWallets}</h1>
-        </div>
+      <p style={{
+        color:"#94A3B8",
+        marginBottom:"30px"
+      }}>
+        {health}
+      </p>
 
-        <div style={card}>
-          <h3>Fresh Wallets</h3>
-          <h1>{data.freshWallets}</h1>
-        </div>
+      <div style={{
+        display:"grid",
+        gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",
+        gap:"20px"
+      }}>
 
-        <div style={card}>
-          <h3>Token Launches</h3>
-          <h1>{data.tokenLaunches}</h1>
-        </div>
+        {cards.map(([title,value])=>(
+          <div
+            key={title}
+            style={{
+              background:"#111827",
+              border:"1px solid #1E293B",
+              borderRadius:"18px",
+              padding:"24px"
+            }}
+          >
+            <div style={{
+              color:"#94A3B8",
+              marginBottom:"10px"
+            }}>
+              {title}
+            </div>
 
-        <div style={card}>
-          <h3>Active Monitoring</h3>
-          <h1>{data.activeMonitoring}</h1>
-        </div>
+            <div style={{
+              color:"#14F195",
+              fontWeight:"700"
+            }}>
+              {value}
+            </div>
+
+          </div>
+        ))}
+
       </div>
+
     </div>
   );
 }
